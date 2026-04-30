@@ -1,4 +1,4 @@
-import { changeLikeCardStatus } from "./api.js";
+import { changeLikeCardStatus, deleteCardFromServer } from "./api.js";
 
 const getTemplate = () => {
   return document
@@ -9,6 +9,12 @@ const getTemplate = () => {
 
 export const removeCardElement = (cardElement) => {
   cardElement.remove();
+};
+
+export const deleteCard = (cardElement, cardId) => {
+  return deleteCardFromServer(cardId).then(() => {
+    removeCardElement(cardElement);
+  });
 };
 
 export const createCardElement = (

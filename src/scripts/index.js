@@ -1,4 +1,4 @@
-import { createCardElement, removeCardElement } from "./components/card.js";
+import { createCardElement, deleteCard } from "./components/card.js";
 import {
   openModalWindow,
   closeModalWindow,
@@ -11,7 +11,6 @@ import {
   setUserInfo,
   setUserAvatar,
   addNewCard,
-  deleteCardFromServer,
 } from "./components/api.js";
 
 // Настройки валидации
@@ -143,9 +142,8 @@ const handleConfirmDeleteSubmit = (evt) => {
   const submitButton = confirmDeleteForm.querySelector(".popup__button");
   renderLoading(submitButton, true, "Да", "Удаление...");
 
-  deleteCardFromServer(cardToDelete.id)
+  deleteCard(cardToDelete.element, cardToDelete.id)
     .then(() => {
-      removeCardElement(cardToDelete.element);
       cardToDelete = null;
       closeModalWindow(confirmDeleteModalWindow);
     })
