@@ -1,4 +1,4 @@
-import { createCardElement } from "./components/card.js";
+import { createCardElement, removeCardElement } from "./components/card.js";
 import {
   openModalWindow,
   closeModalWindow,
@@ -106,6 +106,7 @@ const handleInfoClick = (cardId) => {
           "Дата создания:",
           formatDate(new Date(cardData.createdAt))
         ),
+        createInfoDefinition("Количество лайков:", cardData.likes.length),
         createInfoDefinition("Владелец:", cardData.owner.name)
       );
 
@@ -144,7 +145,7 @@ const handleConfirmDeleteSubmit = (evt) => {
 
   deleteCardFromServer(cardToDelete.id)
     .then(() => {
-      cardToDelete.element.remove();
+      removeCardElement(cardToDelete.element);
       cardToDelete = null;
       closeModalWindow(confirmDeleteModalWindow);
     })

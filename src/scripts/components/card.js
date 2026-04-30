@@ -1,10 +1,14 @@
-import { changeLikeCardStatus, deleteCardFromServer } from "./api.js";
+import { changeLikeCardStatus } from "./api.js";
 
 const getTemplate = () => {
   return document
     .getElementById("card-template")
     .content.querySelector(".card")
     .cloneNode(true);
+};
+
+export const removeCardElement = (cardElement) => {
+  cardElement.remove();
 };
 
 export const createCardElement = (
